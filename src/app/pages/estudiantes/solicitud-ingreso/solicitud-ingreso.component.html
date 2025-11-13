@@ -1,0 +1,539 @@
+
+  <div class="form-container animate-fade-in">
+    <div class="card border-light shadow-sm mb-4">
+      
+      <div class="card-body pt-0">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4 mt-4">
+          <h2 class="fs-4 fw-light m-0">SOLICITUD DE INGRESO</h2>
+          <span class="text-muted">{{ currentDate | date:'longDate' }}</span>
+        </div>
+
+        <!-- Sección I: Datos Personales -->
+        <div class="card mb-4 border-light">
+          <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+            <h1 class="fs-4 fw-light m-0">I. DATOS PERSONALES</h1>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label fw-medium">Nombre del alumno:</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Género</label>
+                <select class="form-select form-select-sm">
+                  <option>Masculino</option>
+                  <option>Femenino</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Fecha de nacimiento</label>
+                <input type="date" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">País de origen</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">CURP</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Peso (kg)</label>
+                <input type="number" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Estatura</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">RFC</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-8 mb-2">
+                <label class="form-label">Estado civil</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label d-block">Tipo de sangre</label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check" *ngFor="let type of bloodTypes">
+                    <input class="form-check-input" type="radio" name="bloodType">
+                    <label class="form-check-label">{{ type }}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label d-block">Antecedentes médicos (Seleccione):</label>
+                <div class="d-flex flex-wrap gap-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Diabetes en familia</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Problemas cardiacos en familia</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Hipertensión en familia</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Servicio médico</label>
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="medicalService">
+                    <label class="form-check-label">Sí</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="medicalService" checked>
+                    <label class="form-check-label">No</label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8 mb-2">
+                <label class="form-label">Tipo de servicio médico</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">¿Tiene alguna enfermedad?</label>
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="haveDisease">
+                    <label class="form-check-label">Sí</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="haveDisease" checked>
+                    <label class="form-check-label">No</label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8 mb-2">
+                <label class="form-label">Especifique enfermedad</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección II: Datos de Localización -->
+        <div class="card mb-4 border-light">
+          <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+            <h1 class="fs-4 fw-light m-0">II. DATOS DE LOCALIZACION</h1>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Estado</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Municipio</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Colonia</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Código postal</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Calle</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Número</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Teléfono</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Celular</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control form-control-sm">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección III: Datos Escolares -->
+        <div class="card mb-4 border-light">
+          <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+            <h1 class="fs-4 fw-light m-0">III. DATOS ESCOLARES</h1>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-12 mb-2">
+                <label class="form-label">Escuela de procedencia</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Municipio de escuela</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Año de inicio</label>
+                <input type="number" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Año de término</label>
+                <input type="number" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12 mb-2">
+                <label class="form-label">Especialidad</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Promedio escolar</label>
+                <input type="number" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-8 mb-2">
+                <label class="form-label">Nombre del padre/tutor</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12 mb-2">
+                <label class="form-label">Carrera</label>
+                <select class="form-select form-select-sm">
+                  <option *ngFor="let career of careers">{{ career }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">Municipio de nacimiento</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              <div class="col-md-8 mb-2">
+                <label class="form-label">Lugar de nacimiento</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-12 mb-2">
+                <label class="form-label">Localidad</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-2">
+                <label class="form-label">¿Trabaja?</label>
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="workStatus">
+                    <label class="form-check-label">Sí</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="workStatus" checked>
+                    <label class="form-check-label">No</label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8 mb-2">
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <label class="form-label">Lugar de trabajo</label>
+                    <input type="text" class="form-control form-control-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección IV: Universidad -->
+        <div class="card mb-4 border-light">
+          <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+            <h1 class="fs-4 fw-light m-0">IV. UNIVERSIDAD</h1>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="border p-3 mb-3">
+                  <h6 class="border-bottom pb-2">INTENTOS UNIVERSITARIOS</h6>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Otra universidad UT</label>
+                  </div>
+                  <div class="ms-4 mb-3">
+                    <label class="form-label">Veces</label>
+                    <input type="number" class="form-control form-control-sm w-50">
+                  </div>
+                  
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Otra universidad</label>
+                  </div>
+                  <div class="ms-4">
+                    <div class="mb-2">
+                      <label class="form-label">Veces</label>
+                      <input type="number" class="form-control form-control-sm w-50">
+                    </div>
+                    <div>
+                      <label class="form-label">Nombres</label>
+                      <input type="text" class="form-control form-control-sm">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="border p-3">
+                  <h6 class="border-bottom pb-2">MEDIOS DE DIFUSIÓN</h6>
+                  <div class="row">
+                    <h6 class="mb-3">¿Por qué medio te enteraste de la entrega de fichas?</h6>
+                    <div class="col-6">
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Estudiantes</label>
+                      </div>
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Maestros</label>
+                      </div>
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Visita a la Universidad</label>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Periódicos</label>
+                      </div>
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Radio</label>
+                      </div>
+                      <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Internet</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Televisión</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border p-3 mb-3">
+              <h6 class="mb-3">¿Por qué medio te enteraste por primera vez de la Universidad Tecnológica?</h6>
+              <div class="row">
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Padres</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Folletos</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">TV</label>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Familiares</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Carteles</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Manta</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Peridodicos</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Amigos</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Via telefonica</label>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Radio</label>
+                  </div>
+                </div><div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Internet</label>
+                  </div>
+                </div><div class="col-md-4 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Estudiantes</label>
+                  </div>
+                </div>
+                
+                <!-- Continue with all other options... -->
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Razones para elegir esta universidad</label>
+              <textarea class="form-control form-control-sm" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección V: Información Útil -->
+        <div class="card mb-4 border-light">
+          <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+            <h1 class="fs-4 fw-light m-0">V. INFORMACION UTIL PARA UTS</h1>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-12 mb-3">
+                <label class="form-label d-block">¿Tiene impedimento para realizar deporte?</label>
+                <div class="d-flex gap-3 mb-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sportImpediment">
+                    <label class="form-check-label">Sí</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sportImpediment" checked>
+                    <label class="form-check-label">No</label>
+                  </div>
+                </div>
+                <label class="form-label">Especifique impedimento</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              
+              <div class="col-12 mb-3">
+                <label class="form-label d-block">Actividad deportiva</label>
+                <div class="d-flex flex-wrap gap-3 mb-2">
+                  <div class="form-check" *ngFor="let sport of sports">
+                    <input class="form-check-input" type="radio" name="sportActivity">
+                    <label class="form-check-label">{{ sport }}</label>
+                  </div>
+                </div>
+                <label class="form-label">Otra actividad deportiva</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              
+              <div class="col-12 mb-3">
+                <label class="form-label d-block">Actividad artística</label>
+                <div class="d-flex flex-wrap gap-3 mb-2">
+                  <div class="form-check" *ngFor="let art of arts">
+                    <input class="form-check-input" type="radio" name="artActivity">
+                    <label class="form-check-label">{{ art }}</label>
+                  </div>
+                </div>
+                <label class="form-label">Otra actividad artística</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+              
+              <div class="col-12">
+                <label class="form-label d-block">Transporte</label>
+                <div class="d-flex flex-wrap gap-3 mb-2">
+                  <div class="form-check" *ngFor="let transport of transports">
+                    <input class="form-check-input" type="radio" name="transport">
+                    <label class="form-check-label">{{ transport }}</label>
+                  </div>
+                </div>
+                <label class="form-label">Otro transporte</label>
+                <input type="text" class="form-control form-control-sm">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12 text-center mb-4">
+                <button type="submit"
+                        class="btn border-0 px-4 py-2 rounded-3 position-relative overflow-hidden text-white shadow"
+                        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); box-shadow: 0 6px 20px rgba(21, 155, 135, 0.2);"
+                        id="btnEnviar" (click)="guardarCuestionario()">
+                    <span class="d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-save"></i> Guardar
+                    </span>
+                </button>
+            </div> 
+      </div>
+    </div>
+  </div>
+

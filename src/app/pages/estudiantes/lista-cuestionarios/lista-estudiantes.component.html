@@ -1,0 +1,51 @@
+
+  <div class="container mt-5">
+    <div class="card shadow">
+
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+         <i class="fas fa-list-ul" style="font-size: 1.5rem;"></i>
+        <h1 class="fs-4 fw-light m-0">Lista de Cuestionarios</h1>
+    </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered">
+            <thead class="text-white" style="background-color: #1DB584;">
+              <tr>
+                <th class="form-label fw-semibold small">Clave</th>
+                <th class="form-label fw-semibold small">Descripción</th>
+                <th class="form-label fw-semibold small">Contestar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="form-label fw-semibold small">EVATUT</td>
+                <td class="form-label fw-semibold small">ENCUESTA TUTORIA</td>
+                <td class="text-center"><button class="btn btn-sm" style="background-color: #159B87; color: white;" (click)="redirigirAEvaluacionTutor()"><i class="fas fa-clipboard-list fa-lg"></i></button></td>
+              </tr>
+              <tr>
+                <td class="form-label fw-semibold small">SOLING</td>
+                <td class="form-label fw-semibold small">SOLICITUD</td>
+                <td class="text-center"><button class="btn btn-sm" style="background-color: #159B87; color: white;" (click)="redirigirASolicitudIngreso()"><i class="fas fa-clipboard-list fa-lg"></i></button></td>
+              </tr>
+              <tr>
+                <td class="form-label fw-semibold small">ASPPER</td>
+                <td class="form-label fw-semibold small">ASPECTOS PERSONALES</td>
+                <td class="text-center"><button class="btn btn-sm" style="background-color: #159B87; color: white;" (click)="redirigirAAspectosPersonales()"><i class="fas fa-clipboard-list fa-lg"></i></button></td>
+              </tr>
+              <tr>
+                <td class="form-label fw-semibold small">ALUVUL</td>
+                <td class="form-label fw-semibold small">ALUMNOS VULNERABLES</td>
+                <td class="text-center"><button class="btn btn-sm" style="background-color: #159B87; color: white;" (click)="redirigirAAlumnosVulnerables()"><i class="fas fa-clipboard-list fa-lg"></i></button></td>
+              </tr>
+              <tr>
+                <td class="form-label fw-semibold small">Mcst</td>
+                <td class="form-label fw-semibold small">MECASUT</td>
+                <td class="text-center"><button class="btn btn-sm" style="background-color: #159B87; color: white;" (click)="redirigirAMecasut()"><i class="fas fa-clipboard-list fa-lg"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>

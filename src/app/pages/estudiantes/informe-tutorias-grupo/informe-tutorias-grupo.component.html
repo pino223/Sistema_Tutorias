@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Tutorías Grupales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Solo para los colores personalizados ya que Bootstrap no tiene estos colores por defecto */
+        .bg-primary-custom {
+            background-color: #159B87 !important;
+        }
+        
+        .bg-secondary-custom {
+            background-color: #1DB584 !important;
+        }
+        
+        .text-primary-custom {
+            color: #159B87 !important;
+        }
+        
+        .btn-primary-custom {
+            background-color: #159B87;
+            border-color: #159B87;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #128a77;
+            border-color: #128a77;
+        }
+        
+        .border-primary-custom {
+            border-color: #159B87 !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container-fluid p-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="fw-bold fs-2 text-primary-custom">NOMBRE DEL TUTOR: NOBEBITO CARRILLO LEVVA</h1>
+            </div>
+        </div>
+
+        <!-- Selección de alumno -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card border-primary-custom">
+                    <div class="card-header bg-primary-custom text-white">
+                        <h2 class="h5 mb-0">Selección de Alumno:</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="bg-white p-4 rounded-bottom">
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <i class="fas fa-user me-2 text-success"></i>
+                                    <label for="alumno" class="form-label fw-semibold small">Alumno:</label>
+                                    <select id="alumno" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                                        <option value="nobebito">NOBEBITO CARRILLO LEVVA</option>
+                                        <option value="alumno2">JUAN PÉREZ GÓMEZ</option>
+                                        <option value="alumno3">MARÍA GONZÁLEZ LÓPEZ</option>
+                                        <option value="alumno4">CARLOS SÁNCHEZ MARTÍNEZ</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nivel educativo y grupo -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="card border-primary-custom">
+                    <div class="card-header bg-primary-custom text-white">
+                        <h2 class="h5 mb-0">Nivel Educativo:</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="bg-white p-4 rounded-bottom">
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <i class="fas fa-graduation-cap me-2 text-success"></i>
+                                    <label for="nivel" class="form-label fw-semibold small">Nivel Educativo:</label>
+                                    <select id="nivel" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                                        <option value="tsu">Técnico Superior Universitario</option>
+                                        <option value="licenciado">Licenciado Profesional</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-primary-custom">
+                    <div class="card-header bg-primary-custom text-white">
+                        <h2 class="h5 mb-0">Grupo:</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="bg-white p-4 rounded-bottom">
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <i class="fas fa-users me-2 text-success"></i>
+                                    <label for="grupo" class="form-label fw-semibold small">Grupos:</label>
+                                    <select id="grupo" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                                        <option value="tidsma">TIDSMA</option>
+                                        <option value="otro">TIDSMB</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resto del código HTML permanece igual -->
+        <!-- Introducción -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-primary-custom">
+                    <div class="card-body">
+                        <p class="mb-0"><strong>Introducción:</strong> Los siguientes datos son necesarios para dar seguimiento durante el periodo señalado, con el objetivo de conocer la información acerca del desempeño de los estudiantes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+  <div class="col-12">
+    <h3 class="fw-semibold fs-4 text-primary-custom border-bottom border-primary-custom pb-2 mb-3">NÚMERO DE ALUMNOS S.A.L.:</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="bg-secondary-custom text-white">
+          <tr>
+            <th>Inicio de cuatrimestre</th>
+            <th>Periodo 1 (medio)</th>
+            <th>Periodo 2 (final)</th>
+            <th>% de bajas (medio)</th>
+            <th>% de bajas (final)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <input type="number" class="form-control" 
+                     [value]="datosAlumnos.inicio"
+                     (input)="actualizarDatosAlumnos('inicio', $event)">
+            </td>
+            <td>
+              <input type="number" class="form-control" 
+                     [value]="datosAlumnos.periodo1"
+                     (input)="actualizarDatosAlumnos('periodo1', $event)">
+            </td>
+            <td>
+              <input type="number" class="form-control" 
+                     [value]="datosAlumnos.periodo2"
+                     (input)="actualizarDatosAlumnos('periodo2', $event)">
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [value]="datosAlumnos.bajasMedio" readonly>
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [value]="datosAlumnos.bajasFinal" readonly>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+        <!-- Reprobación -->
+<div class="row mb-4">
+  <div class="col-12">
+    <h3 class="fw-semibold fs-4 text-primary-custom border-bottom border-primary-custom pb-2 mb-3">REPROBACIÓN:</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="bg-secondary-custom text-white">
+          <tr>
+            <th>Periodo</th>
+            <th>No. de alumnos reprobados</th>
+            <th>% de reprobación</th>
+            <th>Causas de reprobación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>
+              <input type="number" class="form-control" 
+                     [value]="reprobacion.periodo1.numAlumnos"
+                     (input)="actualizarReprobacion('periodo1', $event)">
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [value]="reprobacion.periodo1.porcentaje" readonly>
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [(ngModel)]="reprobacion.periodo1.causas">
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>
+              <input type="number" class="form-control" 
+                     [value]="reprobacion.periodo2.numAlumnos"
+                     (input)="actualizarReprobacion('periodo2', $event)">
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [value]="reprobacion.periodo2.porcentaje" readonly>
+            </td>
+            <td>
+              <input type="text" class="form-control" 
+                     [(ngModel)]="reprobacion.periodo2.causas">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+        <!-- Causas de bajas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-primary-custom">
+                    <div class="card-header bg-primary-custom text-white">
+                        <h3 class="h5 mb-0">CAUSA DE BAJAS:</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1">Claves: (A) Reprobación; (B) Salud; (C) Laboral; (D) Económica; (E) Cambio domicilio;</p>
+                        <p class="mb-1">(F) Incumplimiento de especialistas; (G) Sin causa conocida; (J) Personal/Familiar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de alumnos -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="fw-semibold fs-4 text-primary-custom border-bottom border-primary-custom pb-2 mb-3">NOMBRE DEL ALUMNO</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="bg-secondary-custom text-white">
+                            <tr>
+                                <th>Nombre del alumno</th>
+                                <th class="text-center">CAUSA</th>
+                                <th class="text-center">(completa con clave)</th>
+                                <th>Nota de baja</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="text" class="form-control" value="NOBEBITO CARRILLO LEVVA">
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox">
+                                </td>
+                                <td class="text-center">
+                                    <select class="form-select form-select-sm">
+                                        <option value="">Seleccione</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                        <option value="E">E</option>
+                                        <option value="F">F</option>
+                                        <option value="G">G</option>
+                                        <option value="J">J</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm">
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="text" class="form-control" value="NOBEBITO CARRILLO LEVVA">
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox">
+                                </td>
+                                <td class="text-center">
+                                    <select class="form-select form-select-sm">
+                                        <option value="">Seleccione</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                        <option value="E">E</option>
+                                        <option value="F">F</option>
+                                        <option value="G">G</option>
+                                        <option value="J">J</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm">
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="text" class="form-control" value="NOBEBITO CARRILLO LEVVA">
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox">
+                                </td>
+                                <td class="text-center">
+                                    <select class="form-select form-select-sm">
+                                        <option value="">Seleccione</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                        <option value="E">E</option>
+                                        <option value="F">F</option>
+                                        <option value="G">G</option>
+                                        <option value="J">J</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm">
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-primary-custom text-white mt-3">Agregar Alumno</button>
+            </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="fw-semibold fs-4 text-primary-custom border-bottom border-primary-custom pb-2 mb-3">OBSERVACIONES:</h3>
+                <div class="card border-primary-custom">
+                    <div class="card-body">
+                        <p class="fst-italic">CAUSAS ESPECIALES Y APENDONES DEL TUTOR</p>
+                        <textarea class="form-control" rows="5" placeholder="Escriba sus observaciones aquí..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="row mb-4">
+            <div class="col-12 text-end">
+                <button class="btn btn-primary-custom text-white me-2" (click)="guardarInforme()">Guardar</button>
+                <button class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

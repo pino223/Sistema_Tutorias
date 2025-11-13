@@ -1,0 +1,650 @@
+<div class="container-fluid" style="background-color: #f8f9fa; min-height: 100vh;">
+  <div class="panel panel-success" style="border-color: #159B87; margin: 20px auto; max-width: 1200px;">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        INDICADOR # 24 DEL MECASUT
+      </h1>
+    </div>
+    
+    <!-- Introducción -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="alert alert-info" style="background-color: #e8f4f1; border-color: #159B87; color: #333;">
+        <p class="text-justify">
+          El siguiente cuestionario tiene como finalidad medir el grado de satisfacción que tienes, con relación a los Servicios de Apoyo de los Estudiantes que te ofrece la universidad. Entendiendo estos servicios como aquellas acciones que van encaminadas a favorecer tu desarrollo integral. La información que nos proporciones es de carácter estrictamente confidencial.
+        </p>
+      </div>
+    </div>
+    
+    <!-- Datos del estudiante -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="row">
+        <div class="col-md-12">
+          <table class="table table-bordered" style="border-color: #ddd;">
+            <tbody>
+              <!-- Fecha -->
+              <tr>
+                <td style="width: 30%; text-align: right; vertical-align: middle; font-weight: bold;">FECHA:</td>
+                <td style="vertical-align: middle;">{{ currentDate | date:'fullDate' }} {{ currentDate | date:'shortTime' }}</td>
+              </tr>
+              
+              <!-- Universidad -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">UNIVERSIDAD TECNOLÓGICA:</td>
+                <td style="vertical-align: middle;">Universidad Tecnológica del Sur de Sonora</td>
+              </tr>
+              
+              <!-- Nombre del alumno -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">NOMBRE DEL ALUMNO:</td>
+                <td style="vertical-align: middle;">
+                  <input type="text" class="form-control" [(ngModel)]="model.name" placeholder="Ingrese su nombre completo">
+                </td>
+              </tr>
+              
+              <!-- Carrera -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">NOMBRE DE LA CARRERA QUE ESTUDIA:</td>
+                <td style="vertical-align: middle;">
+                  <input type="text" class="form-control" [(ngModel)]="model.career" placeholder="Ingrese su carrera">
+                </td>
+              </tr>
+              
+              <!-- Teléfono -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">TELÉFONO:</td>
+                <td style="vertical-align: middle;">
+                  <input type="tel" class="form-control" [(ngModel)]="model.phone" placeholder="Ingrese su teléfono">
+                </td>
+              </tr>
+              
+              <!-- Cuatrimestre -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">CUATRIMESTRE QUE CURSA:</td>
+                <td style="vertical-align: middle;">
+                  <input type="text" class="form-control" [(ngModel)]="model.currentLevel" placeholder="Ingrese su cuatrimestre">
+                </td>
+              </tr>
+              
+              <!-- Correo -->
+              <tr>
+                <td style="text-align: right; vertical-align: middle; font-weight: bold;">CORREO ELECTRÓNICO:</td>
+                <td style="vertical-align: middle;">
+                  <input type="email" class="form-control" [(ngModel)]="model.email" placeholder="Ingrese su correo electrónico">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Instrucciones -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="alert alert-warning" style="background-color: #f9f5e9; border-color: #e0c97e; color: #333;">
+        <h4 class="text-center" style="color: #8a6d3b; font-weight: bold;">
+          Muy Bien =5; Bien =4; Regular =3; Mal =2 y Pésimo =1; o bien No Aplica =N/A.
+        </h4>
+        <p class="text-justify">
+          Le agradecemos proporcione la información solicitada en este cuestionario, que será de carácter estrictamente confidencial. Señala con el número tu nivel de satisfacción de acuerdo a la siguiente escala de valores. Favor de no dejar las opciones sin respuesta.
+        </p>
+      </div>
+    </div>
+
+    <!-- Seccion I de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        Orientación a los estudiantes en su desarrollo personal y pedagógico.
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 1 al 4 -->
+                <tr><td class="text-center">1</td><td>Al solicitar el servicio de psicopedagogía el tiempo de respuesta fue:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">2</td><td>El trato que me brindó el psicólogo(a) fue:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">3</td><td>El nivel en que se cumplieron mis expectativas y necesidades, es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">4</td><td>Considero que el servicio de apoyo psicopedagógico es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion II de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        Actividades que promueven y facilitan el conocimiento de las artes, tales como danza, música, teatro.
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 5 al 8 -->
+                <tr><td class="text-center">5</td><td>Las opciones que me ofrece la Universidad en cuanto a talleres artísticos son:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">6</td><td>El desempeño del profesor asignado al taller artístico es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">7</td><td>La infraestructura física del taller artístico y el equipamiento de éste me parece que es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">8</td><td>El horario asignado a la actividad artística que practico me parece:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion III de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        Atención y preservación de la salud
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Interna</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 9 al 13 -->
+                <tr><td class="text-center">9</td><td>La atención que recibo en el servicio médico la califico como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">10</td><td>El horario de atención del consultorio lo califico como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">11</td><td>La limpieza e higiene del servicio médico me parece:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">12</td><td>Cuando voy a consulta médica el material de curación o medicamentos que se me proporciona son:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">13</td><td>El tiempo que espero para recibir atención médica es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+
+              </tbody>
+            </table>
+          </div>
+          <!-- Seccion III (Parte inferior) -->
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Externa</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 14 al 15 -->
+                <tr><td class="text-center">14</td><td>La oportunidad con que recibo la información sobre el trámite de inscripción al IMSS:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">15</td><td>La atención que me brindó el personal de la UT, que realiza el trámite del IMSS fue:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion IV de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        Fomento de la salud por medio de actividades deportivas
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 16 al 19 -->
+                <tr><td class="text-center">16</td><td>En general, el desempeño de los entrenadores deportivos me parece:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">17</td><td>Las instalaciones deportivas en donde se ofrecen las actividades me parecen:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">18</td><td>El material deportivo con que cuenta el departamento de deportes lo califico como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">19</td><td>El grado en que satisfacen mis intereses los deportes que ofrece la universidad es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion V de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+        Actividades sistemáticas de orientación y apoyo en el desempeño personal y académico de alumno
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Tutoria</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 20 al 26 -->
+                <tr><td class="text-center">20</td><td>¿Cómo considera la cordialidad y capacidad del tutor para lograr crear un clima de confianza para que usted pueda exponer su problemática?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">21</td><td>¿En los problemas académicos y personales que afectan su rendimiento que interés muestra el tutor?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">22</td><td>¿La capacidad que tiene el tutor para orientarlo en metodología y técnicas de estudio, la considera?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">23</td><td>¿La capacidad del tutor para diagnosticar las dificultades y realizar las acciones pertinentes para resolverlas, considera que está?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">24</td><td>¿El dominio que tiene el tutor de métodos pedagógicos para la atención individualizada o grupal, lo considera que está?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">25</td><td>¿Como ha mejorado la participación en el programa de tutoría en su desempeño académico?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">26</td><td>¿El programa de tutoría, lo considera que está?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Seccion V (Parte inferior) -->
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Asesoria</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 27 al 30 -->
+                <tr><td class="text-center">27</td><td>¿La capacidad que tiene el asesor para resolver dudas académicas, la considera?</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">28</td><td>Cuando requiero una asesoría académica, la disposición de parte del profesor es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">29</td><td>El tiempo que me asignan para la asesoría académica es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">30</td><td>La asesoría académica aclara mis dudas:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion VI de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Servicio de alimentos
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 31 al 35 -->
+                <tr><td class="text-center">31</td><td>La atención que recibo en la cafetería, es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">32</td><td>La variedad y el sabor de los alimentos que ofrece la cafetería es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">33</td><td>El tiempo que espero para recibir el servicio es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">34</td><td>La cantidad de comida que recibo por lo que pago es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">35</td><td>Los precios que se manejan en la cafetería son accesibles para mí:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion VII de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Actividades que favorecen el crecimiento personal, a través de pláticas, talleres, conferencias, etc.
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 36 al 40 -->
+                <tr><td class="text-center">36</td><td>Participar en las actividades de desarrollo humano, me ayuda a ser una persona más responsable y consciente de mis decisiones, de manera:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">37</td><td>Las actividades de desarrollo humano me permiten un mejor entendimiento de mi conducta:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">38</td><td>Los temas que se manejan en estas actividades, me parecen:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">39</td><td>Las experiencias obtenidas en estas actividades las he aplicado en mi vida cotidiana:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">40</td><td>El desempeño de los conductores de las actividades de desarrollo humano lo califico como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion VIII de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Apoyo bibliográfico para complemento o refuerzo del aprendizaje
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 41 al 48 -->
+                <tr><td class="text-center">41</td><td>El servicio y la actitud del personal que me atiende es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">42</td><td>El número de títulos de libros y ejemplares disponibles en la biblioteca, satisface las necesidades de mi carrera:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">43</td><td>La distribución, ordenamiento y clasificación de los títulos de libros ejemplares de la biblioteca los califico como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">44</td><td>El material de consulta (periódicos, revistas, enciclopedias, manuales, etc.) disponible responde a las necesidades de mi carrera:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">45</td><td>El material electromagnético (CD-R, Videos, DVD´s, etc.) responde a mis necesidades:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">46</td><td>El horario de atención de la biblioteca responde a mis necesidades de consulta:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">47</td><td>Los servicios tales como: préstamos de libros, fotocopiado y otros que ofrece la biblioteca satisfacen mis necesidades:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">48</td><td>El número de computadoras conectadas a Internet, disponibles en la biblioteca, es suficiente para satisfacer mis necesidades:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion IX de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Instalaciones adecuadas para las diferentes actividades curriculares
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 49 al 56 -->
+                <tr><td class="text-center">49</td><td>El número de computadoras disponibles en la UT satisface la demanda de los estudiantes:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">50</td><td>El software instalado en los laboratorios satisface mis necesidades:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">51</td><td>El servicio de impresión para los alumnos es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">52</td><td>El servicio de escáner para los alumnos es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">53</td><td>El horario de los laboratorios responde a mis necesidades:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">54</td><td>El número de aulas y laboratorios existentes en la universidad lo considero:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">55</td><td>Considero el equipo y mobiliario de las aulas y laboratorios como:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">56</td><td>Los cubículos destinados a los profesores, para recibir la tutoría o la asesoría académica los considero:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion X de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Traslado de los estudiantes a la universidad
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 57 al 60 -->
+                <tr><td class="text-center">57</td><td>Las rutas actuales son suficientes para trasladarme a la institución:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">58</td><td>El transporte público cuenta con rutas accesibles a las zonas donde los estudiantes lo necesitamos:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">59</td><td>Los conductores de transporte público respetan las tarifas de descuento para estudiantes:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">60</td><td>El desempeño en general de los conductores es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion XI de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Espacios de expresión con los alumnos, tales como: radio, revista, etc.
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 61 al 64 -->
+                <tr><td class="text-center">61</td><td>Los medios de expresión de la universidad son adecuados para mí:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">62</td><td>Considero que los medios de expresión son suficientes:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">63</td><td>A través de estos medios realmente puedo expresar lo que deseo:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">64</td><td>Los medios de expresión de los estudiantes contribuyen a mi propia identificación:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion XII de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Estímulos al desempeño académico de los alumnos
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 65 al 70 -->
+                <tr><td class="text-center">65</td><td>Las convocatorias para becas se publican en tiempo y forma:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">66</td><td>La difusión en cuanto al tipo de beca es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">67</td><td>La orientación que me han dado respecto al tipo de beca que más me conviene es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">68</td><td>Las solicitudes son fáciles de llenar:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">69</td><td>El horario de atención es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">70</td><td>El trato que he recibido en los trámites de beca es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Seccion XIII de preguntas -->
+    <div class="mb-5">
+        <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0" >
+       Bolsa de trabajo
+      </h1>
+    </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="text-white" style="background-color: #1DB584;">
+                <tr>
+                  <th width="5%" class="form-label fw-semibold small">No.</th>
+                  <th class="form-label fw-semibold small">Afirmación</th>
+                  <th width="25%" class="form-label fw-semibold small">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Preguntas del 65 al 70 -->
+                <tr><td class="text-center">71</td><td>Los Puestos que se ofrecen en la bolsa de trabajo son acordes a la formación académica:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">72</td><td>El desempeño del personal de la bolsa de trabajo lo considero:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+                <tr><td class="text-center">73</td><td>El servicio de la bolsa de trabajo de la universidad es:</td><td><select class="form-select form-select-sm" style=" color:black;"><option disabled selected>Seleccionar</option><option>N/A. No aplica</option><option>1. Nunca</option><option>2. Pocas veces</option><option>3. Regularmente</option><option>4. Muchas veces</option><option>5. Siempre</option></select></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sección de preguntas y comentarios -->
+<div class="container-fluid" style="background-color: #f8f9fa; min-height: 100vh;">
+  <div class="panel panel-success" style="border-color: #159B87; margin: 20px auto; max-width: 1200px;">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0">
+        Seccion de preguntas y comentarios
+      </h1>
+    </div>
+    
+    <!-- Pregunta 1: Orientación -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">1. Orientación a los estudiantes en su desarrollo personal y pedagógico.</h1>
+        <textarea class="form-control" [(ngModel)]="model.orientationComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+    
+    <!-- Pregunta 2: Actividades artísticas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">2. Actividades que promueven y facilitan el conocimiento de las artes, tales como danza, música, teatro.</h1>
+        <textarea class="form-control" [(ngModel)]="model.artComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+    
+    <!-- Pregunta 3: Atención y preservación de la salud -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">3. Atención y preservación de la salud.</h1>
+        <textarea class="form-control" [(ngModel)]="model.healthComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+    
+    <!-- Pregunta 4: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">4. Fomento de la salud por medio de actividades deportivas.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 5: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">5. Actividades sistemáticas de orientación y apoyo en el desempeño personal y académico de alumno.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 6: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">6. Servicio de alimentos.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 7: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">7. Actividades que favorecen el crecimiento personal, a través de pláticas, talleres, conferencias, etc.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 8: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">8. Apoyo bibliográfico para complemento o refuerzo del aprendizaje.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 9: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">9. Instalaciones adecuadas para las diferentes actividades curriculares.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 10: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">10. Traslado de los estudiantes a la universidad.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 11: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">11. Espacios de expresión con los alumnos, tales como: radio, revista, etc.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Pregunta 12: Actividades deportivas -->
+    <div class="panel-body" style="padding: 20px;">
+      <div class="question-section">
+        <h1 class="fs-4 fw-light m-0" style="color: #1DB584; font-weight: bold;">12. Estímulos al desempeño académico de los alumnos.</h1>
+        <textarea class="form-control" [(ngModel)]="model.sportsComment" placeholder="Comente su opinión" rows="4" style="border-color: #159B87;"></textarea>
+      </div>
+    </div>
+
+    <!-- Botón Enviar -->
+        <div class="text-center">
+          <button type="button"
+                  class="btn border-0 px-4 py-2 rounded-3 text-white shadow"
+                  style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+            <i class="fas fa-save me-2"></i>Guardar
+          </button>
+        </div>
+
+  </div>
+</div>
+
+
+
+
+
+  </div>
+</div>
+
