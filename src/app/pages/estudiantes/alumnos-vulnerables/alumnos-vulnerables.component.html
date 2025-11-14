@@ -1,0 +1,482 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+           style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+      <h1 class="fs-4 fw-light m-0"><i class="fas fa-user-shield me-2"></i> Alumnos Vulnerables</h1>
+    </div>
+
+    <div class="card-body">
+      <form class="needs-validation" novalidate>
+        <!-- Pregunta 1 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Vives en la ciudad?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="VivesCuidad" id="VivesCuidadSi" value="true" checked>
+            <label class="form-check-label" for="VivesCuidadSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="VivesCuidad" id="VivesCuidadNo" value="false">
+            <label class="form-check-label" for="VivesCuidadNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tiempo viviendo aquí</label>
+          <input type="text" class="form-control" name="TiempoViviendo">
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="form-group mb-3" style="display: none;" id="divEspecificaCuidad">
+          <label class="form-label fw-semibold">Especifica ciudad</label>
+          <input type="text" class="form-control" name="EspecificaCuidad">
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Dónde vives actualmente?</label>
+          <input type="text" class="form-control" name="VivesActualmente">
+        </div>
+
+        <!-- Pregunta 5 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Trabajas actualmente?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Trabajas" id="TrabajasSi" value="true">
+            <label class="form-check-label" for="TrabajasSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Trabajas" id="TrabajasNo" value="false" checked>
+            <label class="form-check-label" for="TrabajasNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 6 -->
+        <div class="form-group mb-3" style="display: none;" id="divDondeTrabaja">
+          <label class="form-label fw-semibold">¿Dónde trabajas?</label>
+          <input type="text" class="form-control" name="DondeTrabaja" value="N/A">
+        </div>
+
+        <!-- Pregunta 7 -->
+        <div class="form-group mb-3" style="display: none;" id="divHorasTrabajas">
+          <label class="form-label fw-semibold">Horas trabajadas por semana</label>
+          <input type="number" class="form-control" name="HorasTrabajas" maxlength="2" value="0">
+        </div>
+
+        <!-- Pregunta 8 -->
+        <div class="form-group mb-3" style="display: none;" id="divIngreso">
+          <label class="form-label fw-semibold">Ingreso mensual</label>
+          <input type="number" class="form-control" name="Ingreso" value="0" maxlength="6">
+        </div>
+
+        <!-- Pregunta 9 -->
+        <div class="form-group mb-3" style="display: none;" id="divDependientesSueldo">
+          <label class="form-label fw-semibold">Personas que dependen de tu sueldo</label>
+          <input type="number" class="form-control" name="DependientesdetuSldo" value="0" maxlength="2">
+        </div>
+
+        <!-- Pregunta 10 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿De quién dependes económicamente?</label>
+          <input type="text" class="form-control" name="DependesEconomica">
+        </div>
+
+        <!-- Pregunta 11 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Ingreso del que dependes</label>
+          <input type="number" class="form-control" name="IngresoQdependes" value="0" maxlength="6">
+        </div>
+
+        <!-- Pregunta 12 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿A qué se dedica tu padre?</label>
+          <input type="text" class="form-control" name="DedicaPapa">
+        </div>
+
+        <!-- Pregunta 13 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿A qué se dedica tu madre?</label>
+          <input type="text" class="form-control" name="DedicaMama">
+        </div>
+
+        <!-- Pregunta 14 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Número de hermanos</label>
+          <input type="number" class="form-control" name="NumerosHermanos" maxlength="2">
+        </div>
+
+        <!-- Pregunta 15 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Qué hacen tus hermanos?</label>
+          <textarea class="form-control" name="ActividadHermanos" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 16 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Qué haces en tu tiempo libre?</label>
+          <textarea class="form-control" name="TiempoLibre" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 17 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tipo de vivienda</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TipoCasa" id="TipoCasaRentada" value="Rentada">
+            <label class="form-check-label" for="TipoCasaRentada">Rentada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TipoCasa" id="TipoCasaPropia" value="Propia" checked>
+            <label class="form-check-label" for="TipoCasaPropia">Propia</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TipoCasa" id="TipoCasaPrestada" value="Prestada">
+            <label class="form-check-label" for="TipoCasaPrestada">Prestada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TipoCasa" id="TipoCasaOtros" value="Otros">
+            <label class="form-check-label" for="TipoCasaOtros">Otros</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 18 -->
+        <div class="form-group mb-3" style="display: none;" id="divOtrosCasa">
+          <label class="form-label fw-semibold">Especifica tipo de vivienda</label>
+          <textarea class="form-control" name="OtrosCasa" rows="2"></textarea>
+        </div>
+
+        <!-- Pregunta 19 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Ingreso familiar mensual</label>
+          <input type="number" class="form-control" name="IngresoFamMen" maxlength="6">
+        </div>
+
+        <!-- Pregunta 20 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Gasto familiar mensual</label>
+          <input type="number" class="form-control" name="GastoFamMen" maxlength="6">
+        </div>
+
+        <!-- Pregunta 21 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Número de personas que dependen del ingreso familiar</label>
+          <input type="number" class="form-control" name="NumeroDepIngFam" maxlength="2">
+        </div>
+
+        <!-- Pregunta 22 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Tienes alergias?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Alergias" id="AlergiasSi" value="true">
+            <label class="form-check-label" for="AlergiasSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Alergias" id="AlergiasNo" value="false" checked>
+            <label class="form-check-label" for="AlergiasNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 23 -->
+        <div class="form-group mb-3" style="display: none;" id="divCualAlergia">
+          <label class="form-label fw-semibold">¿Cuál alergia?</label>
+          <input type="text" class="form-control" name="CualAlergia">
+        </div>
+
+        <!-- Pregunta 24 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Frecuencia de enfermedades</label>
+          <input type="text" class="form-control" name="FrecuenciaEnfermedades">
+        </div>
+
+        <!-- Pregunta 25 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Usas medicamentos?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="UsasMedicamento" id="UsasMedicamentoSi" value="true">
+            <label class="form-check-label" for="UsasMedicamentoSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="UsasMedicamento" id="UsasMedicamentoNo" value="false" checked>
+            <label class="form-check-label" for="UsasMedicamentoNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 26 -->
+        <div class="form-group mb-3" style="display: none;" id="divCualMedicina">
+          <label class="form-label fw-semibold">¿Cuál medicina?</label>
+          <input type="text" class="form-control" name="CualMedicina">
+        </div>
+
+        <!-- Pregunta 27 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Tomas alcohol?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TomasAlcohol" id="TomasAlcoholSi" value="true">
+            <label class="form-check-label" for="TomasAlcoholSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TomasAlcohol" id="TomasAlcoholNo" value="false" checked>
+            <label class="form-check-label" for="TomasAlcoholNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 28 -->
+        <div class="form-group mb-3" style="display: none;" id="divFrecuenciaAlcohol">
+          <label class="form-label fw-semibold">Frecuencia de consumo de alcohol</label>
+          <input type="text" class="form-control" name="FrecuenciaAlcohol">
+        </div>
+
+        <!-- Pregunta 29 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tus cualidades</label>
+          <textarea class="form-control" name="Cualidades" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 30 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tus defectos</label>
+          <textarea class="form-control" name="Defectos" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 31 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Valores que aprecias</label>
+          <textarea class="form-control" name="ValoresApreciados" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 32 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tus temores</label>
+          <textarea class="form-control" name="Temores" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 33 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Tienes novio/a?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Novio" id="NovioSi" value="true">
+            <label class="form-check-label" for="NovioSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="Novio" id="NovioNo" value="false" checked>
+            <label class="form-check-label" for="NovioNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 34 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Perspectiva de matrimonio a corto plazo</label>
+          <input type="text" class="form-control" name="PMatrimonioCortoPlazo">
+        </div>
+
+        <!-- Pregunta 35 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tu futuro personal</label>
+          <textarea class="form-control" name="FurutoPersonal" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 36 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tu futuro académico</label>
+          <textarea class="form-control" name="FuturoAcademico" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 37 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Tu futuro profesional</label>
+          <textarea class="form-control" name="FuturoProfesional" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 38 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Preparatoria de procedencia</label>
+          <textarea class="form-control" name="Preparatoria" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 39 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Turno de preparatoria</label>
+          <input type="text" class="form-control" name="PrepaTurno">
+        </div>
+
+        <!-- Pregunta 40 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Localidad de preparatoria</label>
+          <input type="text" class="form-control" name="PrepaLocalidad">
+        </div>
+
+        <!-- Pregunta 41 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Entidad de preparatoria</label>
+          <input type="text" class="form-control" name="PrepaEntidad">
+        </div>
+
+        <!-- Pregunta 42 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Especialidad de preparatoria</label>
+          <input type="text" class="form-control" name="PrepaEspecialidad">
+        </div>
+
+        <!-- Pregunta 43 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Promedio de preparatoria</label>
+          <input type="number" class="form-control" name="PromedioPrepa" maxlength="4">
+        </div>
+
+        <!-- Pregunta 44 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Promedio EXANI</label>
+          <input type="number" class="form-control" name="PromedioExani" maxlength="4">
+        </div>
+
+        <!-- Pregunta 45 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Por qué estás en esta universidad?</label>
+          <textarea class="form-control" name="PorqueEstaUni" rows="3"></textarea>
+        </div>
+
+        <!-- Pregunta 46 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Fue tu primera opción esta universidad?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="PrimeraOpcionUni" id="PrimeraOpcionUniSi" value="true">
+            <label class="form-check-label" for="PrimeraOpcionUniSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="PrimeraOpcionUni" id="PrimeraOpcionUniNo" value="false" checked>
+            <label class="form-check-label" for="PrimeraOpcionUniNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 47 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Fue tu primera opción esta carrera?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="PrimeraOpcionCar" id="PrimeraOpcionCarSi" value="true">
+            <label class="form-check-label" for="PrimeraOpcionCarSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="PrimeraOpcionCar" id="PrimeraOpcionCarNo" value="false">
+            <label class="form-check-label" for="PrimeraOpcionCarNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 48 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Qué esperas de esta carrera?</label>
+          <input type="text" class="form-control" name="QueEsperasCarrera">
+        </div>
+
+        <!-- Pregunta 49 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Consideraste otra carrera u universidad?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="OtraCarreraOuni" id="OtraCarreraOuniSi" value="true">
+            <label class="form-check-label" for="OtraCarreraOuniSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="OtraCarreraOuni" id="OtraCarreraOuniNo" value="false" checked>
+            <label class="form-check-label" for="OtraCarreraOuniNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 50 -->
+        <div class="form-group mb-3" style="display: none;" id="divCuandoOtraCar">
+          <label class="form-label fw-semibold">¿Cuándo consideraste otra carrera?</label>
+          <input type="text" class="form-control" name="CuandoOtraCar">
+        </div>
+
+        <!-- Pregunta 51 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Cuál otra carrera?</label>
+          <input type="text" class="form-control" name="CualOtraCar">
+        </div>
+
+        <!-- Pregunta 52 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Por qué elegiste otra carrera?</label>
+          <input type="text" class="form-control" name="PorqueOtraCarrera">
+        </div>
+
+        <!-- Pregunta 53 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">Materias que se te dificultan</label>
+          <input type="text" class="form-control" name="MateriasDificiles">
+        </div>
+
+        <!-- Pregunta 54 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Has presentado exámenes extraordinarios?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="ExamExtraOrdinario" id="ExamExtraOrdinarioSi" value="true">
+            <label class="form-check-label" for="ExamExtraOrdinarioSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="ExamExtraOrdinario" id="ExamExtraOrdinarioNo" value="false" checked>
+            <label class="form-check-label" for="ExamExtraOrdinarioNo">No</label>
+          </div>
+        </div>
+
+
+        <!-- Pregunta 56 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Tienes técnica de estudio?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TecnicaEstudio" id="TecnicaEstudioSi" value="true">
+            <label class="form-check-label" for="TecnicaEstudioSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TecnicaEstudio" id="TecnicaEstudioNo" value="false" checked>
+            <label class="form-check-label" for="TecnicaEstudioNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 57 -->
+        <div class="form-group mb-3" style="display: none;" id="divCualTecnicaEst">
+          <label class="form-label fw-semibold">¿Cuál técnica de estudio?</label>
+          <input type="text" class="form-control" name="CualTecnicaEst">
+        </div>
+
+        <!-- Pregunta 58 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Cuentas con libros?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="CuentasLibros" id="CuentasLibrosSi" value="true">
+            <label class="form-check-label" for="CuentasLibrosSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="CuentasLibros" id="CuentasLibrosNo" value="false" checked>
+            <label class="form-check-label" for="CuentasLibrosNo">No</label>
+          </div>
+        </div>
+
+        <!-- Pregunta 59 -->
+        <div class="form-group mb-3" style="display: none;" id="divNumLibros">
+          <label class="form-label fw-semibold">Número de libros</label>
+          <input type="number" class="form-control" name="NumLibros" value="0" maxlength="2">
+        </div>
+
+        <!-- Pregunta 60 -->
+        <div class="form-group mb-3">
+          <label class="form-label fw-semibold">¿Tienes computadora?</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TienesPC" id="TienesPCSi" value="true">
+            <label class="form-check-label" for="TienesPCSi">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="TienesPC" id="TienesPCNo" value="false" checked>
+            <label class="form-check-label" for="TienesPCNo">No</label>
+          </div>
+        </div>
+
+        <!-- Botón de envío -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn text-white px-4 py-2" 
+                  style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+            <i class="fas fa-save me-2"></i> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+<div class="container-fluid my-4 p-0 bg-white shadow-lg rounded-3">
+  <!-- Encabezado -->
+  <div class="text-white p-3 d-flex align-items-center gap-3 rounded-top"
+    style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+    <i class="fas fa-chalkboard-teacher"></i>
+    <h1 class="fs-4 fw-light m-0">Registro de Asesoría individual</h1>
+  </div>
+
+  <div class="row g-0">
+    <!-- Formulario -->
+    <div class="col-md-8 p-4 d-flex flex-column gap-3" [formGroup]="formAsesoria">
+
+         <!-- Nivel educativo -->
+      <div class="mb-3">
+        <i class="fas fa-users me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Nivel Educativo:</label>
+        <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+          formControlName="nivelEducativo">
+          <option value="">-- Seleccione un nivel educativo --</option>
+          <option *ngFor="let n of nivelesEducativos" [value]="n">{{ n }}</option>
+        </select>
+      </div>
+
+         <!-- Grupos -->
+      <div class="mb-3">
+        <i class="fas fa-users me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Grupo:</label>
+        <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+          formControlName="grupo">
+          <option value="">-- Seleccione un grupo --</option>
+          <option *ngFor="let g of grupos" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+
+         <!-- Alumnos -->
+      <div class="mb-3">
+        <i class="fas fa-users me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Alumno:</label>
+        <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+          formControlName="alumno">
+          <option value="">-- Seleccione un alumno --</option>
+          <option *ngFor="let n of alumnos" [value]="n">{{ n }}</option>
+        </select>
+      </div>
+
+            <!-- Asesorías -->
+      <div class="mb-3">
+        <i class="fas fa-book me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Asesoría:</label>
+        <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+          formControlName="asesoria">
+          <option value="">-- Seleccione una asesoría--</option>
+          <option *ngFor="let mat of asesorias" [value]="mat">{{ mat }}</option>
+        </select>
+      </div>
+
+      <!-- Profesores -->
+      <div class="mb-3">
+        <i class="fas fa-user-tie me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Profesor:</label>
+        <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+          formControlName="profesor">
+          <option value="">-- Seleccione un profesor --</option>
+          <option *ngFor="let prof of profesores" [value]="prof">{{ prof }}</option>
+        </select>
+      </div>
+
+      <!-- Horario -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <i class="fas fa-hourglass-start me-2 text-success"></i>
+          <label class="form-label fw-semibold small">Hora Inicio:</label>
+          <input type="time" class="form-control w-50 border-2 rounded-3 border-secondary-subtle bg-light"
+            formControlName="horaInicio">
+        </div>
+        <div class="col-md-6 mb-3">
+          <i class="fas fa-hourglass-end me-2 text-success"></i>
+          <label class="form-label fw-semibold small">Hora Fin:</label>
+          <input type="time" class="form-control w-50 border-2 rounded-3 border-secondary-subtle bg-light"
+            formControlName="horaFin">
+        </div>
+      </div>
+
+      <!-- Días -->
+      <div class="mb-3" formGroupName="dias">
+        <i class="fas fa-calendar-alt me-2 text-success"></i>
+        <label class="form-label fw-semibold small">Días de la semana:</label>
+        <div class="d-flex flex-wrap gap-3 mt-2">
+          <div *ngFor="let dia of ['lunes','martes','miercoles','jueves','viernes','sabado']" class="form-check">
+            <input class="form-check-input" type="checkbox" [id]="dia" [formControlName]="dia">
+            <label class="form-check-label" [for]="dia">{{ dia | titlecase }}</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="d-flex justify-content-center gap-3 pt-2 flex-wrap">
+        <button type="button" class="btn border-0 px-4 py-2 rounded-3 text-white shadow-sm"
+          style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);"
+          (click)="guardarAsesoria()">
+          <i class="fas fa-save me-2"></i> Guardar Asesoría
+        </button>
+        <button type="button" class="btn border-0 px-4 py-2 rounded-3 text-white shadow-sm"
+          style="background: linear-gradient(135deg, #718096 0%, #4a5568 100%);"
+          (click)="limpiarFormulario()">
+          <i class="fas fa-eraser me-2"></i> Limpiar Formulario
+        </button>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="col-md-4 p-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <i class="fas fa-clipboard-list me-2"></i> Confirmar Asesoría
+        </div>
+        <div class="card-body small">
+          <p><strong>Nivel Educativo:</strong> {{ resumen.nivelEducativo }}</p>
+          <p><strong>Grupo:</strong> {{ resumen.grupo }}</p>
+          <p><strong>Alumno:</strong> {{ resumen.alumno }}</p>
+          <p><strong><a>Asesoría</a></strong> {{ resumen.asesoria }}</p>
+          <p><strong>Profesor:</strong> {{ resumen.profesor }}</p>
+          <p><strong>Horario:</strong> {{ resumen.horario }}</p>
+          <p><strong>Días:</strong> {{ resumen.dias }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

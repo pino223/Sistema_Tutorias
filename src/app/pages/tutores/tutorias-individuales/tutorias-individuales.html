@@ -1,0 +1,88 @@
+
+
+<div class="container-fluid my-4 p-0 bg-white bg-opacity-95 backdrop-blur-lg shadow-lg rounded-3">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3 rounded-top"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+        <i class="fas fa-chart-line animate-pulse"></i>
+        <h1 class="fs-4 fw-light m-0">Tutoría Individual</h1>
+    </div>
+
+    <!-- Formulario -->
+    <div class="p-4 d-flex flex-column gap-3">
+        <!-- Nivel Educativo -->
+        <div class="mb-3">
+            <i class="fas fa-graduation-cap me-2 text-success"></i>
+            <label for="nivel" class="form-label fw-semibold small">Nivel Educativo:</label>
+            <select id="nivel" class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light">
+                <option value="tsu">Técnico Superior Universitario</option>
+            </select>
+        </div>
+
+        <!-- Grupo -->
+        <div class="mb-3">
+            <i class="fas fa-users me-2 text-success"></i>
+            <label for="grupo" class="form-label fw-semibold small">Grupo:</label>
+            <select id="grupo" class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light">
+                <option value="tidsm5a">TIDSM5A</option>
+            </select>
+        </div>
+
+        <!-- Estudiante -->
+        <div class="mb-3">
+            <i class="fas fa-user-graduate me-2 text-success"></i>
+            <label for="alumno" class="form-label fw-semibold small">Estudiante:</label>
+            <select id="alumno" class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+                >
+                <option value="Jose Luis Acuña Rivera">Jose Luis Acuña Rivera</option>
+                <option value="Lucia Gabriela Leyva Alvarez">Lucia Gabriela Leyva Alvarez</option>
+            </select>
+        </div>
+
+        <!-- Problema detectado -->
+        <div class="mb-3">
+            <i class="fas fa-exclamation-triangle me-2 text-success"></i>
+            <label for="problema" class="form-label fw-semibold small">Problema detectado:</label>
+            <textarea id="problema" class="form-control w-75 border-2 rounded-3 border-secondary-subtle bg-light min-vh-25"
+                placeholder="Escribe aquí el problema..."></textarea>
+        </div>
+
+        <!-- Tipo de asesoría -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold small">Tipo de asesoría:</label>
+            <div class="d-flex flex-column gap-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="individual" name="tipo" value="individual" checked>
+                    <label class="form-check-label" for="individual">Tutoría Individual</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="academica" name="tipo" value="academica">
+                    <label class="form-check-label" for="academica">Asesoría Académica</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="psicologica" name="tipo" value="psicologica">
+                    <label class="form-check-label" for="psicologica">Asesoría Psicológica</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Línea divisoria -->
+        <div class="my-3 border-top border-success border-opacity-50"></div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-center gap-3 pt-2 flex-wrap">
+            <button type="submit" class="btn border-0 px-4 py-2 rounded-3 position-relative overflow-hidden text-white shadow-sm"
+                style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="fas fa-save"></i> Guardar
+                </span>
+            </button>
+            <button type="button" class="btn border-0 px-4 py-2 rounded-3 position-relative overflow-hidden text-white shadow-sm"
+                style="background: linear-gradient(135deg, #718096 0%, #4a5568 100%);">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="fas fa-share"></i> Canalizar
+                </span>
+            </button>
+        </div>
+    </div>
+</div>

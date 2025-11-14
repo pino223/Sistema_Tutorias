@@ -1,0 +1,65 @@
+
+<div class="container-fluid my-4 p-0 bg-white bg-opacity-95 shadow-lg rounded-3">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3 rounded-top"
+         style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+        <i class="fas fa-users fa-lg animate-pulse text-success"></i>
+        <h1 class="fs-4 fw-light m-0">Ver Tutorías Grupales</h1>
+    </div>
+
+    <!-- Filtros -->
+    <div class="bg-white p-4 rounded-bottom">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <i class="fas fa-graduation-cap me-2 text-success"></i>
+                <label for="nivel" class="form-label fw-semibold small">Nivel Educativo:</label>
+                <select id="nivel" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                    <option value="tsu">Técnico Superior Universitario</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-users me-2 text-success"></i>
+                <label for="grupo" class="form-label fw-semibold small">Grupos:</label>
+                <select id="grupo" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                    <option value="tidsma">TIDSMA</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <span class="mdi mdi-calendar-month-outline me-2 text-success"></span>
+                <label for="cuatri" class="form-label fw-semibold small">Cuatrimestre:</label>
+                <select id="cuatri" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                    <option>Cuatrimestre 1</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-responsive p-3">
+        <table class="table align-middle mb-0 border rounded border-secondary-subtle">
+            <thead class="bg-light">
+                <tr>
+                    <th scope="col" class="fw-semibold small text-dark">Fecha</th>
+                    <th scope="col" class="fw-semibold small text-dark">No. Alumnos</th>
+                    <th scope="col" class="fw-semibold small text-dark">Tema</th>
+                    <th scope="col" class="fw-semibold small text-dark">Actividades</th>
+                    <th scope="col" class="fw-semibold small text-dark">Actualizar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let tutoria of tutorias">
+                    <td class="text-secondary small">{{ tutoria.fecha }}</td>
+                    <td class="text-secondary small">{{ tutoria.alumnos }}</td>
+                    <td class="text-secondary small">{{ tutoria.tema }}</td>
+                    <td class="text-secondary small">{{ tutoria.actividades }}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm px-2 py-1 rounded text-white bg-success"
+                                (click)="actualizarTutoria(tutoria)">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

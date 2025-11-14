@@ -1,0 +1,68 @@
+<div class="container-fluid my-4 p-0 bg-white bg-opacity-95 shadow-lg rounded-3">
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3 rounded-top"
+         style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+        <i class="fas fa-users fa-lg"></i>
+        <h1 class="fs-4 fw-light m-0">Ver Alumnos Reportados</h1>
+    </div>
+
+    <!-- Filtros -->
+    <div class="bg-white p-4 rounded-bottom">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <i class="fas fa-graduation-cap me-2 text-success"></i>
+                <label for="nivel" class="form-label fw-semibold small">Nivel Educativo:</label>
+                <select id="nivel" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                    <option value="tsu">Técnico Superior Universitario</option>
+                    <option value="ing">Ingeniería</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <i class="fas fa-users me-2 text-success"></i>
+                <label for="grupo" class="form-label fw-semibold small">Grupos:</label>
+                <select id="grupo" class="form-select border-2 rounded-3 border-secondary-subtle bg-light">
+                    <option value="tidsma">TIDSMA</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-responsive p-3">
+        <table class="table align-middle mb-0 border rounded border-secondary-subtle">
+            <thead class="bg-light">
+                <tr>
+                    <th scope="col" class="fw-semibold small text-dark">Matrícula</th>
+                    <th scope="col" class="fw-semibold small text-dark">Fecha</th>
+                    <th scope="col" class="fw-semibold small text-dark">Nombre del Estudiante</th>
+                    <th scope="col" class="fw-semibold small text-dark">Problema</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td class="text-secondary small">2250345</td>
+                    <td class="text-secondary small">2025-10-12</td>
+                    <td class="text-secondary small">Lucia Gabriela Leyva Alvarez</td>
+                    <td class="text-secondary small">Faltas recurrentes</td>
+                </tr>
+
+                <tr>
+                    <td class="text-secondary small">2240188</td>
+                    <td class="text-secondary small">2025-09-30</td>
+                    <td class="text-secondary small">Jose Luis Acuña Rivera</td>
+                    <td class="text-secondary small">Bajo rendimiento académico</td>
+                </tr>
+
+                <tr>
+                    <td class="text-secondary small">2250201</td>
+                    <td class="text-secondary small">2025-11-03</td>
+                    <td class="text-secondary small">Norberto Carrillo Leyva</td>
+                    <td class="text-secondary small">Problemas de conducta</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>

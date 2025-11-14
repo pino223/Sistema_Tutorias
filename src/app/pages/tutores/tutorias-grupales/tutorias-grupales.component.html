@@ -1,0 +1,88 @@
+<div class="container-fluid my-4 p-0 bg-white bg-opacity-95 backdrop-blur-lg shadow-lg rounded-3">
+
+    <!-- Encabezado -->
+    <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3 rounded-top"
+        style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+        <i class="fas fa-users animate-pulse"></i>
+        <h1 class="fs-4 fw-light m-0">Tutoría Grupal</h1>
+    </div>
+
+    <!-- Formulario -->
+    <div class="p-4 d-flex flex-column gap-3">
+
+        <!-- Nivel Educativo -->
+        <div class="mb-3">
+            <i class="fas fa-graduation-cap me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Nivel Educativo:</label>
+            <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light">
+                <option value="tsu">Técnico Superior Universitario</option>
+            </select>
+        </div>
+
+        <!-- Grupo -->
+        <div class="mb-3">
+            <i class="fas fa-users me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Grupo:</label>
+            <select class="form-select w-75 border-2 rounded-3 border-secondary-subtle bg-light">
+                <option value="tics5a">TIC5A</option>
+                <option value="tics5b">TIC5B</option>
+            </select>
+        </div>
+
+        <!-- Número de alumnos -->
+        <div class="mb-3">
+            <i class="fas fa-user-friends me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Número de Alumnos:</label>
+            <input type="number" class="form-control w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+                placeholder="Alumnos presentes">
+        </div>
+
+        <!-- Tema -->
+        <div class="mb-3">
+            <i class="fas fa-book me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Tema:</label>
+            <input type="text" class="form-control w-75 border-2 rounded-3 border-secondary-subtle bg-light"
+                placeholder="Tema que se desarrolló durante la tutoría grupal">
+        </div>
+
+        <!-- Actividades -->
+        <div class="mb-3">
+            <i class="fas fa-tasks me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Actividades:</label>
+            <textarea class="form-control w-100 border-2 rounded-3 border-secondary-subtle bg-light min-vh-25"
+                placeholder="Describe las actividades realizadas..."></textarea>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="mb-3">
+            <i class="fas fa-comment-dots me-2 text-success"></i>
+            <label class="form-label fw-semibold small">Observaciones:</label>
+            <textarea class="form-control w-100 border-2 rounded-3 border-secondary-subtle bg-light min-vh-25"
+                placeholder="Observaciones y adecuaciones (mencionar situación)..."></textarea>
+        </div>
+
+        <!-- Línea divisoria -->
+        <div class="my-3 border-top border-success border-opacity-50"></div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-center gap-3 pt-2 flex-wrap">
+            <!-- Guardar -->
+            <button type="submit"
+                class="btn border-0 px-4 py-2 rounded-3 position-relative overflow-hidden text-white shadow-sm"
+                style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%);">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="fas fa-save"></i> Guardar
+                </span>
+            </button>
+
+            <!-- Canalizar -->
+            <button type="button"
+                class="btn border-0 px-4 py-2 rounded-3 position-relative overflow-hidden text-white shadow-sm"
+                style="background: linear-gradient(135deg, #718096 0%, #4a5568 100%);">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="fas fa-share"></i> Canalizar
+                </span>
+            </button>
+        </div>
+    </div>
+</div>

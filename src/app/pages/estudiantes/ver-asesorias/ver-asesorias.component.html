@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Canalizada</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para íconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Estilos inline para los colores (sin CSS externo) -->
+    <style>
+        .bg-custom-primary { background-color: #159B87 !important; }
+        .bg-custom-secondary { background-color: #1DB584 !important; }
+        .btn-custom-primary { 
+            background-color: #159B87 !important; 
+            border-color: #159B87 !important; 
+            color: white !important;
+        }
+        .btn-custom-primary:hover { 
+            background-color: #1DB584 !important; 
+            border-color: #1DB584 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <!-- Título con mejor espaciado -->
+        <div class="card shadow mb-4"> <!-- Añadí mb-4 para dar espacio inferior -->
+            <div class="text-white p-3 position-relative overflow-hidden d-flex align-items-center gap-3"
+                style="background: linear-gradient(135deg, #159B87 0%, #1DB584 100%); border-radius: 12px 12px 0 0;">
+                <h2 class="fs-4 fw-light m-0">Lista Canalizada</h2>
+            </div>
+        </div>
+        
+        <!-- Contenedor de selectores -->
+        <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="d-flex align-items-center mb-2">
+        <i class="fas fa-graduation-cap me-2" style="color: #159B87;"></i>
+        <label class="form-label fw-semibold small">Nivel Educativo:</label>
+      </div>
+      <select class="form-select border-2 rounded-3 border-secondary">
+        <option>Técnico Superior Universitario</option>
+        <option>Ingeniería</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <div class="d-flex align-items-center mb-2">
+        <i class="fas fa-users me-2" style="color: #159B87;"></i>
+        <label class="form-label fw-semibold small">Lista:</label>
+      </div>
+      <select class="form-select border-2 rounded-3 border-secondary" (change)="cambiarTipoLista($event)">
+        <option value="grupal">Grupal</option>
+        <option value="individual">Individual</option>
+      </select>
+    </div>
+  </div>
+
+
+        <!-- Tabla -->
+        <div class="table-responsive">
+    <table class="table table-hover">
+      <thead class="bg-success text-white">
+        <tr>
+          <th>N. Canalización</th>
+          <th *ngIf="mostrarColumnaGrupo">Grupo</th>
+          <th>Fecha</th>
+          <th *ngIf="mostrarColumnaNombre">Nombre</th>
+          <th>Problema</th>
+          <th>Canalizado A</th>
+          <th>Resultado</th>
+          <th>Seleccionar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="asesoriasActuales.length === 0">
+          <td [attr.colspan]="mostrarColumnaGrupo || mostrarColumnaNombre ? 8 : 7" 
+              class="text-center text-muted py-4">
+            <i class="fas fa-inbox fa-2x mb-2"></i>
+            <p>No hay asesorías {{ tipoLista === 'grupal' ? 'grupales' : 'individuales' }} registradas</p>
+          </td>
+        </tr>
+
+        <tr *ngFor="let asesoria of asesoriasActuales">
+          <td>{{ asesoria.nCanalizacion }}</td>
+          <td *ngIf="mostrarColumnaGrupo">{{ asesoria.grupo }}</td>
+          <td>{{ asesoria.fecha }}</td>
+          <td *ngIf="mostrarColumnaNombre">{{ asesoria.alumno }}</td>
+          <td>{{ asesoria.asesoria }}</td>
+          <td>{{ asesoria.profesor }}</td>
+          <td>
+            <span class="badge" 
+                  [class.bg-warning]="asesoria.resultado === 'En proceso'" 
+                  [class.bg-success]="asesoria.resultado === 'Completado'"
+                  [class.bg-secondary]="asesoria.resultado === 'Pendiente'">
+              {{ asesoria.resultado }}
+            </span>
+          </td>
+          <td><input type="checkbox" class="form-check-input"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
